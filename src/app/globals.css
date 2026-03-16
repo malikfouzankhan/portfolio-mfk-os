@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* =============================================
+   AXIOM OS — Tailwind v4 Theme
+   ============================================= */
+
+@theme {
+  /* Colors */
+  --color-void:        #050510;
+  --color-void-2:      #0a0a1a;
+  --color-cyan:        #00f0ff;
+  --color-cyan-dim:    #00f0ff55;
+  --color-violet:      #7b2fff;
+  --color-violet-dim:  #7b2fff44;
+  --color-magenta:     #ff006a;
+  --color-axiom:       #e8eaf0;
+  --color-grey:        #8899aa;
+  --color-grey-dim:    #8899aa44;
+
+  /* Fonts */
+  --font-display:      var(--font-orbitron);
+  --font-mono:         var(--font-mono);
+
+  /* Border radius */
+  --radius-window:     8px;
+}
+
+/* =============================================
+   Base Reset
+   ============================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-void);
+  color: var(--color-axiom);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   Scrollbar
+   ============================================= */
+
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: var(--color-void-2); }
+::-webkit-scrollbar-thumb  {
+  background: var(--color-cyan-dim);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-cyan); }
+
+/* =============================================
+   Selection
+   ============================================= */
+
+::selection {
+  background: var(--color-cyan-dim);
+  color: var(--color-cyan);
+}
+
+/* =============================================
+   Glass Variables (used in window components)
+   ============================================= */
+
+:root {
+  --glass-bg:     rgba(10, 10, 26, 0.72);
+  --glass-border: rgba(0, 240, 255, 0.15);
+  --glass-shadow: 0 8px 64px rgba(0, 0, 0, 0.8),
+                  0 0 0 1px rgba(0, 240, 255, 0.08);
+
+  /* Z-index layers */
+  --z-background:   0;
+  --z-scanline:     1;
+  --z-desktop:      10;
+  --z-window:       20;
+  --z-contextmenu:  100;
+  --z-boot:         999;
+}
+
+/* =============================================
+   Utility Classes
+   ============================================= */
+
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+
+.text-cyan    { color: var(--color-cyan); }
+.text-violet  { color: var(--color-violet); }
+.text-magenta { color: var(--color-magenta); }
+.text-grey    { color: var(--color-grey); }
+
+.glow-cyan {
+  text-shadow: 0 0 10px var(--color-cyan),
+               0 0 30px var(--color-cyan-dim);
+}
+.glow-violet {
+  text-shadow: 0 0 10px var(--color-violet),
+               0 0 30px var(--color-violet-dim);
+}
+
+/* =============================================
+   Scanline Overlay
+   ============================================= */
+
+.scanline-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scanline);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* =============================================
+   Nebula Blobs
+   ============================================= */
+
+.nebula-blob {
+  pointer-events: none;
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: nebula-pulse ease-in-out infinite;
+}
+
+.nebula-a {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  left: -200px;
+  background: radial-gradient(circle, var(--color-violet) 0%, transparent 70%);
+  opacity: 0.06;
+  animation-duration: 8s;
+}
+
+.nebula-b {
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  right: -150px;
+  background: radial-gradient(circle, var(--color-cyan) 0%, transparent 70%);
+  opacity: 0.05;
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+
+.nebula-c {
+  width: 400px;
+  height: 400px;
+  top: 40%;
+  right: 10%;
+  background: radial-gradient(circle, var(--color-magenta) 0%, transparent 70%);
+  opacity: 0.03;
+  animation-duration: 14s;
+  animation-delay: -7s;
+}
+
+@keyframes nebula-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); filter: blur(90px); }
+}
+
+/* =============================================
+   Custom Cursor
+   ============================================= */
+
+/* * { cursor: none !important; } */
+
+.custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  z-index: 9999;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-cyan);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s, height 0.15s, background 0.15s;
+  mix-blend-mode: screen;
+}
+
+.custom-cursor::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--color-cyan);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px var(--color-cyan);
+}
+
+.custom-cursor.clicking {
+  width: 14px;
+  height: 14px;
+  background: var(--color-cyan-dim);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
